@@ -140,15 +140,22 @@ mark.noted::after{content:"";display:inline-block;width:.85em;height:.85em;margi
 .sw i{width:30px;height:30px;border-radius:50%;background:var(--dot);display:grid;place-items:center;font-style:normal}
 .sw button[aria-pressed=true]{background:light-dark(#eef1f5,#2b3646);font-weight:600}
 .d0{--dot:#ffd633}.d1{--dot:#ff8fb1}.d2{--dot:#6fcf97}.d3{--dot:#7db3ff}.d4{--dot:light-dark(#f0f2f5,#2b3646)}.d4 i{border-bottom:3px solid var(--seal);border-radius:4px;font-size:15px}.d5{--dot:light-dark(#f6ddd6,#4a2a23);color:inherit}.d6{--dot:light-dark(#e6eaef,#3b495c)}.sw .d6{flex:none;width:58px}#palb{gap:0}.d6 svg{width:19px;height:19px}.d5 svg{width:18px;height:18px;color:var(--seal)}
+#pic{height:calc(100% - env(safe-area-inset-bottom,0px));overflow:auto;background:light-dark(#dfe3e8,#05080c);touch-action:pan-x pan-y;overscroll-behavior:contain;position:relative}
+#pw{position:relative;overflow:hidden;background:#fff;transform-origin:0 0}#pw>img,#pw>canvas{position:absolute;display:block;max-width:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#pw .tp{padding:24px;color:#1b222b;font-size:18px;line-height:1.8}#pw .tp img{max-width:100%}
+#pnb{position:absolute;right:10px;z-index:2;width:46px;height:46px;border-radius:4px;background:#ffd84d;color:#5a4300;box-shadow:0 2px 8px #0005;display:grid;place-items:center}
+#ptools{flex:1 0 100%;display:flex;gap:6px;align-items:center;padding:4px 0}#ptools button{border:1px solid var(--rl);border-radius:6px;min-height:42px;font-size:15px;flex:1;white-space:nowrap;padding:0 4px}#ptools #pzo,#ptools #pzi{flex:none;width:44px}#ptools output{flex:none;width:3.4em;text-align:center;font-size:15px}
+#ptools [aria-pressed=true]{background:var(--ri);color:var(--rb)}
 #crop[aria-pressed=true]{background:var(--ri);color:var(--rb)}
 </style>
 <section id="reader" hidden aria-label="閱讀">
- <div class="bar" id="tb"><button id="back" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="rt"></span><button id="mode">看原頁</button><button id="bm" aria-label="加入書籤" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button><button id="tocb" aria-label="目錄、筆記與搜尋"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg></button><button id="setb" aria-label="文字設定"><svg viewBox="0 0 24 24"><path d="M2 19l5-13 5 13M4 14h6M14 19l3.5-8 3.5 8M15.300 16h4.500"/></svg></button></div>
+ <div class="bar" id="tb"><button id="back" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="rt"></span><button id="mode">看原頁</button><button id="pnt" aria-label="這一頁的便利貼" hidden><svg viewBox="0 0 24 24"><path d="M4 4h16v11l-5 5H4zM20 15h-5v5"/></svg></button><button id="bm" aria-label="加入書籤" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button><button id="tocb" aria-label="目錄、筆記與搜尋"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg></button><button id="setb" aria-label="文字設定"><svg viewBox="0 0 24 24"><path d="M2 19l5-13 5 13M4 14h6M14 19l3.5-8 3.5 8M15.300 16h4.500"/></svg></button></div>
  <div id="flow" tabindex="-1"><article id="txt"></article></div>
  <div id="mt" hidden></div><div id="mb" hidden></div>
  <div id="pages" tabindex="-1" hidden><div id="pin"></div></div>
  <div id="pal" role="toolbar" aria-label="畫重點" hidden><div class="sw" id="palb"></div></div>
- <div class="bar" id="bb"><button id="ret" hidden>回到剛才的位置</button><div id="tools" hidden><button id="zo" aria-label="縮小">－</button><output id="zv">100%</output><button id="zi" aria-label="放大">＋</button><button id="crop" aria-pressed="false">裁左右白邊</button></div><input type="range" id="seek" min="0" max="1000" aria-label="全書進度"><div id="where"><span></span><span></span></div></div>
+ <div id="pic" tabindex="-1" hidden><div id="pw"></div></div><button id="pnb" aria-label="開啟這一頁的便利貼" hidden><svg viewBox="0 0 24 24"><path d="M4 4h16v11l-5 5H4zM20 15h-5v5M8 9h8M8 13h4"/></svg></button>
+ <div class="bar" id="bb"><button id="ret" hidden>回到剛才的位置</button><div id="tools" hidden><button id="zo" aria-label="縮小">－</button><output id="zv">100%</output><button id="zi" aria-label="放大">＋</button><button id="crop" aria-pressed="false">裁左右白邊</button></div><div id="ptools" hidden><button id="pzo" aria-label="縮小">－</button><output id="pzv">100%</output><button id="pzi" aria-label="放大">＋</button><button id="pcr">裁白邊</button><button id="prt">右翻書</button></div><input type="range" id="seek" min="0" max="1000" aria-label="全書進度"><div id="where"><span></span><span></span></div></div>
 </section>
 
 <style>
@@ -180,7 +187,7 @@ dialog h2{font-size:19px;margin:0}dialog header{display:flex;justify-content:spa
 #nt{width:100%;min-height:130px;font:inherit;font-size:16px;line-height:1.6;color:#2b2000;background:#fff3b8;border:0;border-radius:6px;padding:12px 14px;margin-top:12px;resize:vertical;display:block}#nt::placeholder{color:#7a6a2a}
 #nd footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:var(--dim)}
 #tags{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}#tags label{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:12px;margin-bottom:8px}#tags i{width:26px;height:26px;border-radius:50%;background:var(--dot);display:grid;place-items:center;font-style:normal;font-size:14px}#tags p{margin:0 0 10px;font-size:15px}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9;background:#16202c;color:#fff;border-radius:24px;padding:4px 8px 4px 20px;display:flex;align-items:center;gap:8px;min-height:48px;font-size:15px;box-shadow:0 6px 20px #0006;max-width:calc(100% - 32px)}#toast button{color:#ffd84d;font-weight:700;padding:0 12px}#toast span{padding-right:12px}
+#toast{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);z-index:9;background:#16202c;color:#fff;border-radius:24px;padding:4px 8px 4px 20px;display:flex;align-items:center;gap:8px;min-height:48px;font-size:15px;box-shadow:0 6px 20px #0006;max-width:calc(100% - 32px)}#toast button{color:#ffd84d;font-weight:700;padding:0 12px}#toast span{padding-right:12px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 progress{width:100%;height:10px;accent-color:var(--seal)}
 </style>
@@ -195,7 +202,7 @@ progress{width:100%;height:10px;accent-color:var(--seal)}
  <ol id="tocl"></ol>
  <div id="np" hidden><div id="nf"></div><div class="nl" id="nls"></div><div class="two" id="nx"><button class="sec" id="ncp">複製筆記</button><button class="sec" id="ndl">下載筆記</button></div></div>
  <div id="sp" hidden><input id="sq" type="search" placeholder="搜尋整本書" aria-label="搜尋整本書" autocomplete="off" enterkeyhint="search"><p id="ss" role="status"></p><div class="nl" id="sr"></div></div></div></dialog>
-<dialog id="nd" aria-labelledby="ndh"><div><header><h2 id="ndh">重點</h2><button class="pri" data-x>完成</button></header><p id="nq"></p><div class="sw" id="nsw"></div><textarea id="nt" placeholder="寫一張便利貼…" aria-label="便利貼"></textarea><footer><span id="nm"></span></footer></div></dialog>
+<dialog id="nd" aria-labelledby="ndh"><div><header><h2 id="ndh">重點</h2><button class="pri" data-x>完成</button></header><p id="nq"></p><div class="sw" id="nsw"></div><textarea id="nt" placeholder="寫一張便利貼…" aria-label="便利貼"></textarea><footer><span id="nm"></span><button class="sec" id="npd" hidden>移除便利貼</button></footer></div></dialog>
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg" aria-labelledby="dlgh"><div><header><h2 id="dlgh"></h2></header><p></p><input id="dlgi" hidden><progress hidden max="1"></progress><div class="acts"></div></div></dialog>
 
@@ -311,7 +318,10 @@ const PdfText = (() => {
     const seen = new Map();
     for (const d of data) { const ks = new Set(); for (const l of [...d.regs.flat(), ...d.flat]) if (edge(l, d) && l.s.length < 60) ks.add(key(l.s)); for (const k of ks) seen.set(k, (seen.get(k) || 0) + 1); }
     const need = Math.max(3, Math.min(5, data.length * .02));
-    const junk = (l, d) => edge(l, d) && (pureNo(l.s) || (l.s.length < 60 && seen.get(key(l.s)) >= need));
+    // 每頁都出現的浮水印（例如購買者資訊）不算內文
+    const spot = l => key(l.s) + '|' + Math.round(l.a / 5) + '|' + Math.round(l.b / 5), every = new Map(); for (const d of data) for (const k of new Set([...d.regs.flat(), ...d.flat].map(spot))) every.set(k, (every.get(k) || 0) + 1);
+    const mark = l => data.length >= 8 && l.s.length >= 4 && every.get(spot(l)) > data.length * .5;
+    const junk = (l, d) => mark(l) || edge(l, d) && (pureNo(l.s) || (l.s.length < 60 && seen.get(key(l.s)) >= need));
     const body = mode(data.flatMap(d => d.regs.flat().map(l => [l.z, l.s.length]))) || 10;
     const out = []; let cur = null, notes = [], prev = null;
     const join = (p, s) => { const a = last(p), b = first(s); if (/[A-Za-z]-$/.test(p) && /^[a-z]/.test(s)) return p.slice(0, -1) + s; return p + (isC(a) || isC(b) ? '' : ' ') + s; };
@@ -756,7 +766,7 @@ async function openEpub(buf) {
   const meta = n => els(opf, n)[0]?.textContent.trim() || '';
   const cid = els(opf, 'meta').find(m => m.getAttribute('name') === 'cover')?.getAttribute('content');
   const cov = [...man.values()].find(i => /cover-image/.test(i.r)) || man.get(cid);
-  return {ent, txt, man, secs, toc, title: meta('title'), author: els(opf, 'creator').map(c => c.textContent.trim()).join('、'), cover: cov && /image/.test(cov.m) ? cov : null, css: {}};
+  return {rtl: els(opf, 'spine')[0]?.getAttribute('page-progression-direction') === 'rtl', ent, txt, man, secs, toc, title: meta('title'), author: els(opf, 'creator').map(c => c.textContent.trim()).join('、'), cover: cov && /image/.test(cov.m) ? cov : null, css: {}};
 }
 const MIME = {png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml'};
 const isWeb = t => t === 'epub' || t === 'mobi'; // 內容本身是網頁格式的書
@@ -793,7 +803,7 @@ async function openMobi(buf) {
   const raw = async i => { const t = await k.sections[i].text(); let d = old ? null : new DOMParser().parseFromString(t, 'application/xhtml+xml'); if (!d || d.querySelector('parsererror') || !d.body) d = new DOMParser().parseFromString(t, 'text/html'); return d; };
   const key = n => n.id || n.getAttribute('name') || (n.hasAttribute('aid') ? 'aid:' + n.getAttribute('aid') : '');
   const flow = async u => m.decode(await k.loadFlow(parseInt(/flow:(\w+)/.exec(u)[1], 32)));
-  const bk = {css: {}, secs: k.sections.map((x, i) => ({i, n: x.size || 0, t: ''})).filter(x => k.sections[x.i].text && x.n > (old ? 40 : 0)),
+  const bk = {rtl: k.dir === 'rtl', css: {}, secs: k.sections.map((x, i) => ({i, n: x.size || 0, t: ''})).filter(x => k.sections[x.i].text && x.n > (old ? 40 : 0)),
     txt: u => flow(u),
     img: async u => { let n; if (u.startsWith('~rec:')) n = +u.slice(5); else { let e = /embed:(\w+)/.exec(u); if (!e) { const svg = await flow(u); e = /embed:(\w+)/.exec(svg); if (!e) return new Blob([svg], {type: 'image/svg+xml'}); } n = parseInt(e[1], 32); } const b = await m.loadResource(n - 1); return new Blob([b], {type: sniff(b)}); },
     prep: async i => {
@@ -810,7 +820,7 @@ async function openMobi(buf) {
     },
     find: async (h, docs = {}) => { const q = await k.resolveHref(h); if (!q || q.index < 0) return null; let s = bk.secs.findIndex(x => x.i >= q.index); if (s < 0) return null; if (bk.secs[s].i !== q.index) return {s, id: null}; const n = q.anchor(docs[q.index] ??= await raw(q.index)); return {s, id: n ? key(n) : null}; }};
   if (!bk.secs.length) throw new Error('這本 MOBI 讀不到內容，檔案可能不完整，請重新下載。');
-  const toc = bk.toc = [], docs = {}, w = async (l, d) => { for (const x of l || []) { let g = null; try { g = await bk.find(x.href, docs); } catch {} const t = (x.label || '').trim().replace(/\s+/g, ' '); if (g && t) toc.push({t, d: Math.min(3, d), ...g}); await w(x.subitems, d + 1); } };
+  const toc = bk.toc = [], docs = {}, w = async (l, d) => { for (const x of l || []) { let g = null; try { g = await bk.find(x.href, docs); } catch {} const t = (x.label || '').trim().replace(/\s+/g, ' '); if (g && t && !/^\(unlabe?led\)$/i.test(t)) toc.push({t, d: Math.min(3, d), ...g}); await w(x.subitems, d + 1); } };
   await w(k.toc, 0);
   if (!toc.length && old) try { const N = await m.getNCX() || [], z = (l, d) => { for (const x of l) { const i = k.sections.findIndex((_, j) => (x.offset -= j ? k.sections[j - 1].size : 0) < k.sections[j].size), s = bk.secs.findIndex(y => y.i >= i); if (s >= 0 && x.label) toc.push({t: x.label, d: Math.min(3, d), s, id: null}); z(x.children || [], d + 1); } }; z(N, 0); } catch (e) { console.warn(e); }
   let lt = ''; bk.secs.forEach((s, i) => { const t = toc.find(x => x.s === i); if (t) lt = t.t; s.t = lt || (i ? `第 ${i + 1} 節` : '卷首'); });
@@ -822,7 +832,7 @@ async function openMobi(buf) {
 
 /* ---------- 內建說明書 ---------- */
 const GUIDE = {id: 'guide', type: 'guide', title: '使用說明', author: '口袋書房', added: 0, pct: 0};
-const G = [['開始閱讀', ['h開始閱讀', 'p點一下螢幕中央，可以顯示或收起上下工具列。點左側或右側邊緣，就會往前或往後翻一頁，每一頁都從完整的一行開始；也可以直接用手指上下捲動。', 'p右上角的文字按鈕可以調整字級、行距、邊界、字型與底色。這一段就是預覽，現在就可以試著調成最舒服的樣子，之後打開的每一本書都會沿用。', 'p每本書都會記住讀到哪一段。改變字級之後，畫面仍會停在原來的段落。']], ['匯入書籍', ['h匯入書籍', 'p在首頁點下方的「匯入」，就能從 iPhone 的「檔案」選取 PDF、EPUB、MOBI 或 AZW3，一次可以選好幾本。', 'pEPUB 本來就會隨螢幕排版，同一本書若有好幾種格式，建議優先選 EPUB，其次是 MOBI 或 AZW3。', 'p匯入 PDF 時，會去掉每頁重複的書眉與頁碼，把斷開的行接回完整段落，並將頁尾註腳移到段落後面。頁數多的書需要等一下，之後再開就很快。']], ['畫重點與筆記', ['h畫重點與筆記', 'p長按文字並拖曳選取，螢幕下方會出現色盤。點顏色就是畫螢光筆，點「便利貼」可以同時寫下想法。四種顏色和底線的名稱，都能在文字設定裡改成自己的分類。', 'p要取消畫記，點一下畫過的地方，再點「取消畫記」。也可以重新選取那段文字，色盤最右邊就會出現「取消畫記」；或在筆記清單裡點右側的叉號。誤刪時，畫面下方會出現「復原」。同一個選單也能改顏色、補寫便利貼。', 'p上方的書籤圖示可以標記這一頁。旁邊的清單圖示裡有「目錄、筆記、搜尋」，筆記可以依顏色篩選，也能複製或下載。跳到別處之後，點「回到剛才的位置」就能回來。', 'p筆記只存在這台裝置。請定期到書櫃最下方點「備份筆記與進度」，把備份檔存到「檔案」。換裝置或資料不見時，還原備份再匯入書籍，筆記就會接回。']], ['對照原頁', ['h對照原頁', 'pPDF 重排是依文字位置推算的，表格、圖片、公式與複雜版面可能會跑位。遇到看不懂的地方，點上方的「看原頁」，就會跳到目前段落所在的那一頁。', 'p原頁模式可以用兩指縮放，也可以裁掉左右白邊，讓字更大一些。再點「看文字」，就會回到重排後的內容。', 'p下方會顯示目前段落在原書第幾頁，做筆記或引用時可以直接使用。']], ['保存與限制', ['h保存與限制', 'p書籍檔案、閱讀進度與閱讀時間只存在這台裝置的瀏覽器中，不會上傳。iPhone 空間不足、長時間未開啟或清除網站資料時，系統可能將它們刪除，所以請保留原始檔案。', 'p有 DRM 保護的書只能用書店指定的軟體開啟。掃描成圖片的 PDF 沒有文字可以重排，只能用原頁模式閱讀。']]];
+const G = [['開始閱讀', ['h開始閱讀', 'p點一下螢幕中央，可以顯示或收起上下工具列。點左側或右側邊緣，就會往前或往後翻一頁，每一頁都從完整的一行開始；也可以直接用手指上下捲動。', 'p右上角的文字按鈕可以調整字級、行距、邊界、字型與底色。這一段就是預覽，現在就可以試著調成最舒服的樣子，之後打開的每一本書都會沿用。', 'p每本書都會記住讀到哪一段。改變字級之後，畫面仍會停在原來的段落。']], ['匯入書籍', ['h匯入書籍', 'p在首頁點下方的「匯入」，就能從 iPhone 的「檔案」選取 PDF、EPUB、MOBI 或 AZW3，一次可以選好幾本。', 'pEPUB 本來就會隨螢幕排版，同一本書若有好幾種格式，建議優先選 EPUB，其次是 MOBI 或 AZW3。', 'p匯入 PDF 時，會去掉每頁重複的書眉與頁碼，把斷開的行接回完整段落，並將頁尾註腳移到段落後面。頁數多的書需要等一下，之後再開就很快。']], ['畫重點與筆記', ['h畫重點與筆記', 'p長按文字並拖曳選取，螢幕下方會出現色盤。點顏色就是畫螢光筆，點「便利貼」可以同時寫下想法。四種顏色和底線的名稱，都能在文字設定裡改成自己的分類。', 'p要取消畫記，點一下畫過的地方，再點「取消畫記」。也可以重新選取那段文字，色盤最右邊就會出現「取消畫記」；或在筆記清單裡點右側的叉號。誤刪時，畫面下方會出現「復原」。同一個選單也能改顏色、補寫便利貼。', 'p上方的書籤圖示可以標記這一頁。旁邊的清單圖示裡有「目錄、筆記、搜尋」，筆記可以依顏色篩選，也能複製或下載。跳到別處之後，點「回到剛才的位置」就能回來。', 'p筆記只存在這台裝置。請定期到書櫃最下方點「備份筆記與進度」，把備份檔存到「檔案」。換裝置或資料不見時，還原備份再匯入書籍，筆記就會接回。']], ['對照原頁', ['h對照原頁', 'pPDF 重排是依文字位置推算的，表格、圖片、公式與複雜版面可能會跑位。遇到看不懂的地方，點上方的「看原頁」，就會跳到目前段落所在的那一頁。', 'p原頁模式可以用兩指縮放，也可以裁掉左右白邊，讓字更大一些。再點「看文字」，就會回到重排後的內容。', 'p下方會顯示目前段落在原書第幾頁，做筆記或引用時可以直接使用。']], ['保存與限制', ['h保存與限制', 'p書籍檔案、閱讀進度與閱讀時間只存在這台裝置的瀏覽器中，不會上傳。iPhone 空間不足、長時間未開啟或清除網站資料時，系統可能將它們刪除，所以請保留原始檔案。', 'p有 DRM 保護的書只能用書店指定的軟體開啟。', 'p有些書每頁都是一張圖片，沒有文字可以重排，書櫃會標示為「圖片書」。這種書可以裁白邊、雙指放大、左右滑動翻頁，也能加書籤和便利貼，但不能調字級、畫螢光筆或搜尋。直排書如果翻頁方向相反，請點「右翻書」。']]];
 const guide = () => { const secs = G.map(([t, b]) => ({t, blocks: b.map(x => ({k: x[0], t: x.slice(1), p: 0, l: 1}))})); return {secs, toc: secs.map((s, i) => ({t: s.t, d: 0, s: i, b: 0}))}; };
 
 /* ---------- 書架 ---------- */
@@ -844,6 +854,7 @@ const cover = b => {
   return c;
 };
 const done = b => b.done || (b.opened && (b.pct || 0) >= .995);
+const isPicMeta = b => !b.noPic && (b.pic || (b.type === 'pdf' && !!b.bad));
 const stat = b => done(b) ? 'done' : b.opened ? 'on' : 'new';
 const pctT = b => ({done: '讀完', new: '未讀'})[stat(b)] || `${Math.round((b.pct || 0) * 100)}%`;
 const lookOf = b => b.id === 'guide' ? -1 : b.look || 0;
@@ -895,7 +906,7 @@ function list() {
   let l = hit.filter(b => flt === 'all' || stat(b) === flt); const o = S.sort; $('#srt').value = o;
   if (o !== 'recent') l = [...l].sort((a, b) => (a.id === 'guide') - (b.id === 'guide') || (o === 'added' ? b.added - a.added : a.title.localeCompare(b.title, 'zh-Hant-TW')));
   $('#cnt').textContent = l.length ? `${l.length} 本` : q ? '找不到符合的書' : '這裡還沒有書';
-  $('#grid').replaceChildren(...l.map(b => { const m = el('div', {className: 'meta'}, el('span', {textContent: `${b.type === 'guide' ? '說明' : b.type.toUpperCase()}　${pctT(b)}`})); if (b.id !== 'guide') { const x = el('button', {onclick: () => manage(b)}); x.setAttribute('aria-label', `管理《${b.title}》`); x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg>'; m.append(x); } return el('li', {}, card(b), m); }));
+  $('#grid').replaceChildren(...l.map(b => { const m = el('div', {className: 'meta'}, el('span', {textContent: `${b.type === 'guide' ? '說明' : isPicMeta(b) ? '圖片書' : b.type.toUpperCase()}　${pctT(b)}`})); if (b.id !== 'guide') { const x = el('button', {onclick: () => manage(b)}); x.setAttribute('aria-label', `管理《${b.title}》`); x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg>'; m.append(x); } return el('li', {}, card(b), m); }));
 }
 function tab(t) { $('#home').hidden = t !== 'home'; $('#lib').hidden = t !== 'lib'; for (const b of document.querySelectorAll('#tabs [data-t]')) b.dataset.t === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }
 on('#tabs', 'click', e => { const b = e.target.closest('[data-t]'); if (b) tab(b.dataset.t); });
@@ -925,23 +936,25 @@ on('#file', 'change', async e => {
       const old = books.find(b => b.id === id); if (old) { ok = old; errs.push(`《${old.title}》已經在書架上。`); continue; }
       let r;
       if (head.includes('%PDF-')) r = await importPdf(buf, say);
-      else if (head.startsWith('PK')) { const bk = await openEpub(buf); const im = bk.cover && await imgBlob(bk, bk.cover.p); r = {meta: {type: 'epub', title: bk.title, author: bk.author, cover: im ? await thumb(im) : null}, data: null}; }
-      else if (head.slice(60, 68) === 'BOOKMOBI') { const bk = await openMobi(buf); r = {meta: {type: 'mobi', title: bk.title, author: bk.author, cover: bk.cover ? await thumb(bk.cover) : null}, data: null}; }
+      else if (head.startsWith('PK')) { const bk = await openEpub(buf); const im = bk.cover && await imgBlob(bk, bk.cover.p); r = {meta: {type: 'epub', title: bk.title, author: bk.author, cover: im ? await thumb(im) : null}, data: null, bk}; }
+      else if (head.slice(60, 68) === 'BOOKMOBI') { const bk = await openMobi(buf); r = {meta: {type: 'mobi', title: bk.title, author: bk.author, cover: bk.cover ? await thumb(bk.cover) : null}, data: null, bk}; }
       else if (/\.acsm$/i.test(f.name)) throw new Error('這是下載憑證，不是書籍檔案，請用書店指定的軟體開啟。');
       else throw new Error('只支援 PDF、EPUB、MOBI 與 AZW3 檔案。');
+      if (!r.data && r.meta.type !== 'pdf') { say(.4, '正在檢查書籍內容…'); const z = await scanWeb(r.bk, v => say(.4 + v * .5)); if (z) { r.meta.pic = true; r.data = z; if (!r.meta.cover) { const im = await imgBlob(r.bk, (z.pages.find(p => p.src) || {}).src); if (im) r.meta.cover = await thumb(im); } } else r.meta.pic = false; }
+      if (r.meta.type === 'pdf') r.meta.pic = !!r.meta.bad || thinPdf(r.data.secs, r.meta.pages);
       say(.97, '正在存入書架…');
       const m = {id, title: name, added: Date.now(), pct: 0, pos: null, ...r.meta}; m.title ||= name;
       try { await put('file', id, buf); if (r.data) await put('data', id, r.data); await put('meta', id, m); } catch (x) { await del(id).catch(() => {}); throw new Error(/Quota/i.test(x?.name) ? '儲存空間不足，請移除幾本書後再試。' : '無法存入這台裝置。'); }
-      ok = m; fresh.push(m); if (m.bad) errs.push(`《${m.title}》${m.bad === 'scan' ? '幾乎沒有可選取的文字，可能是掃描檔' : '的文字編碼異常，抽出來會是亂碼'}，請以原頁模式閱讀。`);
+      ok = m; fresh.push(m); if (m.pic) errs.push(`《${m.title}》是圖片書：${m.bad === 'garbled' ? '文字編碼異常，抽出來會是亂碼' : '每頁都是圖片，裡面沒有文字'}，所以不能調字級、畫螢光筆或搜尋。已改用圖片模式，可以裁白邊、放大、加書籤和便利貼。`);
     } catch (x) { if (x.message !== 'cancel') errs.push(`《${name}》：${x.message || '匯入失敗'}`); console.warn(x); }
   }
   navigator.storage?.persist?.().catch(() => {});
   delete $('#dlg').dataset.lock; $('#dlg').close(); for (const m of fresh) await adopt(m); await shelf();
-  if (errs.length) await tell('匯入結果', errs.join('\n')); else if (ok && fs.length === 1) openBook(ok.id);
+  if (errs.length) await tell('匯入結果', errs.join('\n')); if (ok && fs.length === 1) openBook(ok.id);
 });
 
 /* ---------- 設定 ---------- */
-const S = {fs: 20, lh: 1.85, mg: 22, ff: 'sans', c: 'auto', ind: true, tap: true, crop: false, sort: 'recent', tags: ['重點', '定義', '待查', '例證', '底線'], pen: 0, bk: 0};
+const S = {fs: 20, lh: 1.85, mg: 22, ff: 'sans', c: 'auto', ind: true, tap: true, crop: false, pcrop: true, sort: 'recent', tags: ['重點', '定義', '待查', '例證', '底線'], pen: 0, bk: 0};
 try { Object.assign(S, JSON.parse(localStorage.getItem('pocket-reader-set') || '{}')); } catch {}
 const FF = {sans: '"PingFang TC","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif', serif: '"Noto Serif TC","Songti TC","Noto Serif CJK TC",serif'};
 function applySet(save) {
@@ -972,11 +985,19 @@ async function openBook(id) {
     cur = {m, ...bk, s: 0, pdf: null, notes: (await get('data', NK(id)))?.list || []}; if (!isWeb(m.type)) for (const n of cur.notes) fixAll(n); setRet(null); cur.w = cur.secs.map(s => s.n || s.blocks.reduce((n, b) => n + b.t.length + 10, 0)); cur.tot = cur.w.reduce((a, b) => a + b, 0) || 1;
   } catch (x) { cur = null; delete $('#dlg').dataset.lock; $('#dlg').close(); return tell('無法開啟', x.message); }
   m.opened = Date.now(); alive(); tick = Date.now(); $('#shelf').inert = true; rd.hidden = false; rd.classList.remove('off'); $('#rt').textContent = m.title; $('#mode').hidden = m.type !== 'pdf';
-  $('#tocl').replaceChildren(...cur.toc.map(t => { const b = el('button', {onclick: async () => { if (!pgs.hidden) { $('#toc').close(); toPage(t.p); } else jump({s: t.s, b: t.b || 0, id: t.id}); }}, el('span', {textContent: t.t})); b.style.paddingLeft = t.d * 18 + 'px'; if (t.p) b.append(el('small', {textContent: t.p})); return el('li', {}, b); }));
+  $('#tocl').replaceChildren(...cur.toc.map(t => { const b = el('button', {onclick: async () => { if (!pgs.hidden) { $('#toc').close(); toPage(t.p); } else if (cur.pic) { $('#toc').close(); cur.ret = null; picTo(tocPage(t)); } else jump({s: t.s, b: t.b || 0, id: t.id}); }}, el('span', {textContent: t.t})); b.style.paddingLeft = t.d * 18 + 'px'; if (t.p) b.append(el('small', {textContent: t.p})); return el('li', {}, b); }));
   setMode(false); const p = m.pos || {s: 0, b: 0, f: 0};
+  if (m.type === 'pdf' && m.pic === undefined) {
+    const n = cur.info.length, sum = cur.secs.reduce((a, s) => a + s.blocks.reduce((x, b) => x + (b.k === 'g' ? 0 : b.t.length), 0), 0); m.pic = !!m.bad || thinPdf(cur.secs, n);
+    if (!m.pic && n > 1 && sum < n * 200) try { // 舊版匯入、文字很少的 PDF：用新版方式重新整理一次，排除浮水印
+      const f = await get('file', id), r = f && await importPdf(f, () => {}); if (r) { await put('data', id, r.data); Object.assign(cur, r.data); m.bad = r.meta.bad; m.pic = !!m.bad || thinPdf(cur.secs, n); cur.w = cur.secs.map(s => s.blocks.reduce((x, b) => x + b.t.length + 10, 0)); cur.tot = cur.w.reduce((a, b) => a + b, 0) || 1; if (!m.pic) { for (const x of cur.notes) fixAll(x); p.s = Math.min(p.s, cur.secs.length - 1); } }
+    } catch (x) { console.warn(x); }
+  }
+  if (isWeb(m.type)) { let z = m.pic === false ? null : await get('data', id).catch(() => null); if (!z && m.pic === undefined) { z = await scanWeb(cur); m.pic = !!z; if (z) await put('data', id, z).catch(() => {}); } if (m.pic && !z) z = await scanWeb(cur); if (z) Object.assign(cur, z); }
+  if (m.pic && !m.noPic) { try { await startPic(p); } catch (x) { delete $('#dlg').dataset.lock; $('#dlg').close(); await leave(); return x.message === 'cancel' ? null : tell('無法開啟', x.message); } delete $('#dlg').dataset.lock; $('#dlg').close(); return; }
   await show(Math.min(p.s, cur.secs.length - 1), p.b, p.f);
   delete $('#dlg').dataset.lock; $('#dlg').close();
-  if (m.bad || p.o) original(p.o || 1);
+  if (p.o) original(p.o);
 }
 async function show(s, b = 0, f = 0, id = null) {
   const my = ++seq, c = cur, t = $('#txt'); let nodes;
@@ -1068,12 +1089,12 @@ on(document, 'visibilitychange', () => { if (document.hidden) flush(); });
 window.addEventListener('pagehide', flush);
 let drag = false;
 on('#seek', 'input', () => { drag = true; });
-on('#seek', 'change', async e => { const v = e.target.value / 1000; drag = false; if (!pgs.hidden) return toPage(1 + Math.round(v * (cur.info.length - 1))); let x = v * cur.tot, s = 0; while (s < cur.w.length - 1 && x > cur.w[s]) x -= cur.w[s++]; if (s !== cur.s) await show(s); flow.scrollTop = clamp(x / cur.w[s], 0, 1) * (flow.scrollHeight - flow.clientHeight); snap(); });
+on('#seek', 'change', async e => { const v = e.target.value / 1000; drag = false; if (cur.pic) return picTo(1 + Math.round(v * (cur.N - 1))); if (!pgs.hidden) return toPage(1 + Math.round(v * (cur.info.length - 1))); let x = v * cur.tot, s = 0; while (s < cur.w.length - 1 && x > cur.w[s]) x -= cur.w[s++]; if (s !== cur.s) await show(s); flow.scrollTop = clamp(x / cur.w[s], 0, 1) * (flow.scrollHeight - flow.clientHeight); snap(); });
 document.fonts?.addEventListener?.('loadingdone', () => { if (cur?.m.pos && !flow.hidden) toBlock(cur.m.pos.b, cur.m.pos.f); });
-async function leave() { hidePal(); await flush(); const c = cur; cur = null; seq++; c?.pdf?.then(d => d.destroy(), () => {}); clearPages(); $('#txt').replaceChildren(); rd.hidden = true; $('#shelf').inert = false; $('#home').scrollTop = 0; await shelf(); }
+async function leave() { hidePal(); await flush(); const c = cur; cur = null; seq++; c?.pdf?.then(d => d.destroy(), () => {}); clearPages(); endPic(); $('#txt').replaceChildren(); rd.hidden = true; $('#shelf').inert = false; $('#home').scrollTop = 0; await shelf(); }
 on('#back', 'click', leave);
 on('#setb', 'click', () => $('#set').showModal());
-on('#tocb', 'click', () => { sheet('tocl'); const k = !pgs.hidden ? cur.toc.findLastIndex(t => t.p <= page) : cur.toc.findLastIndex(t => t.s < cur.s || (t.s === cur.s && (t.b || 0) <= cur.m.pos.b)); [...$('#tocl').querySelectorAll('button')].forEach((b, i) => b.setAttribute('aria-current', i === k)); $('#toc').showModal(); $('#tocl [aria-current=true]')?.scrollIntoView({block: 'center'}); });
+on('#tocb', 'click', () => { sheet('tocl'); const k = cur.pic ? cur.toc.findLastIndex(t => tocPage(t) <= ppage) : !pgs.hidden ? cur.toc.findLastIndex(t => t.p <= page) : cur.toc.findLastIndex(t => t.s < cur.s || (t.s === cur.s && (t.b || 0) <= cur.m.pos.b)); [...$('#tocl').querySelectorAll('button')].forEach((b, i) => b.setAttribute('aria-current', i === k)); $('#tocl [aria-current=true]')?.scrollIntoView({block: 'center'}); });
 function turn(d) {
   if (cur.ret && ++cur.retN > 12) setRet(null);
   const v = region(), H = v.bot - v.top; rd.classList.add('off'); // 以翻頁前實際看得到的範圍為準
@@ -1095,7 +1116,7 @@ on(flow, 'click', e => {
 });
 async function link(h) { if (cur.find) { const g = await cur.find(h).catch(() => null); if (g && cur) jump({s: g.s, b: 0, id: g.id}); return; }
   const k = h.indexOf('#'), p = h.slice(0, k), id = h.slice(k + 1), s = cur.secs.findIndex(x => x.path.toLowerCase() === p.toLowerCase()); if (s >= 0) jump({s, b: 0, id: id || null}); }
-on(document, 'keydown', e => { if (rd.hidden || document.querySelector('dialog[open]') || e.target.matches('input,textarea')) return; if (e.key === 'Enter' && e.target.dataset?.href) return link(e.target.dataset.href); const d = {ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1}[e.key]; if (d) { e.preventDefault(); if (pgs.hidden) turn(d); else toPage(page + d); } else if (e.key === 'Escape') leave(); });
+on(document, 'keydown', e => { if (rd.hidden || document.querySelector('dialog[open]') || e.target.matches('input,textarea')) return; if (e.key === 'Enter' && e.target.dataset?.href) return link(e.target.dataset.href); const d = {ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1}[e.key]; if (d) { e.preventDefault(); if (cur.pic) picTurn(d); else if (pgs.hidden) turn(d); else toPage(page + d); } else if (e.key === 'Escape') leave(); });
 
 
 /* ---------- 螢光筆、便利貼、書籤 ----------
@@ -1106,10 +1127,11 @@ const saveNotes = () => { const c = cur; S.dirty = (S.dirty || 0) + 1; keepSet()
 const keepSet = () => { try { localStorage.setItem('pocket-reader-set', JSON.stringify(S)); } catch {} };
 const leaves = (t, type) => isWeb(type) ? [...t.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,figure,img,pre,tr,dt,dd,div,blockquote')].filter(n => !n.querySelector('p,h1,h2,h3,h4,h5,h6,li,div,img,pre,table')) : [...t.querySelectorAll('[data-b]')];
 const one = s => s.replace(/\n/g, ' ');
-const ord = (a, b) => a.s - b.s || a.b - b.b || (a.o ?? (a.f || 0) * 1e4) - (b.o ?? (b.f || 0) * 1e4);
+const ord = (a, b) => a.s - b.s || (cur?.pic ? (a.p || 0) - (b.p || 0) : 0) || a.b - b.b || (a.o ?? (a.f || 0) * 1e4) - (b.o ?? (b.f || 0) * 1e4);
 function toastHide() { $('#toast').hidden = true; } let toastT = 0;
 function toast(t, undo) { const n = $('#toast'); n.replaceChildren(el('span', {textContent: t})); if (undo) n.append(el('button', {textContent: '復原', onclick: () => { toastHide(); undo(); }})); (document.querySelector('dialog[open]') || document.body).append(n); n.hidden = false; clearTimeout(toastT); toastT = setTimeout(toastHide, undo ? 6000 : 2200); }
 function fix(n, texts) { // 位置與原文相符就不動，否則在這一節裡找原文
+  if (n.k === 'p' || !n.q) return true;
   const L = n.q.split('\n'), a = L[0]; if (!a) return true;
   if (n.k === 'b') { if (one(texts[n.b] || '').includes(a)) return true; const i = texts.findIndex(t => one(t).includes(a)); if (i < 0) return false; n.b = i; n.f = one(texts[i]).indexOf(a) / texts[i].length; return true; }
   if (one(texts[n.b] || '').startsWith(a, n.o)) return true;
@@ -1156,28 +1178,30 @@ function mark(c) { const g = pend; if (!g) return hidePal(); const n = {...g, id
 
 /* 重點與便利貼的編輯 */
 let ed = null;
-const info = n => [n.p ? `原書第 ${n.p} 頁` : '', cur.secs[n.s]?.t].filter(Boolean).join('，');
+const info = n => [n.p ? (cur.pic ? `第 ${n.p} 頁` : `原書第 ${n.p} 頁`) : '', cur.secs[n.s]?.t].filter(Boolean).join('，');
 function openNote(id, write) {
-  ed = cur.notes.find(n => n.id === id); if (!ed) return; $('#nq').textContent = ed.q; $('#nt').value = ed.note || ''; $('#nm').textContent = info(ed);
+  ed = cur.notes.find(n => n.id === id); if (!ed) return; $('#nq').hidden = $('#nsw').hidden = false; $('#npd').hidden = true; $('#nq').textContent = ed.q; $('#nt').value = ed.note || ''; $('#nm').textContent = info(ed);
   const sw = () => { $('#ndh').textContent = S.tags[ed.c]; swatches($('#nsw'), c => { ed.c = S.pen = c; saveNotes(); repaint(); sw(); }); [...$('#nsw').children].forEach((b, i) => i < 5 && b.setAttribute('aria-pressed', i === ed.c)); eraser($('#nsw'), erase); }; sw();
   $('#nd').showModal(); if (write) $('#nt').focus(); else $('#nd [data-x]').focus();
 }
-let edT = 0; const keepNote = () => { clearTimeout(edT); if (!ed) return; const v = $('#nt').value.trim(); if (v !== (ed.note || '')) { ed.note = v; saveNotes(); } };
+let edT = 0; const keepNote = () => { clearTimeout(edT); if (!ed) return; const v = $('#nt').value.trim(); if (v !== (ed.note || '')) { ed.note = v; if (ed.k === 'p') { cur.notes = cur.notes.filter(x => x !== ed); if (v) cur.notes.push(ed); } saveNotes(); } };
 on('#nt', 'input', () => { clearTimeout(edT); edT = setTimeout(keepNote, 500); });
-on('#nd', 'close', () => { keepNote(); ed = null; if (cur && !flow.hidden) repaint(); });
+on('#nd', 'close', () => { keepNote(); ed = null; if (cur && !flow.hidden) repaint(); if (cur?.pic) picState(); });
+on('#npd', 'click', () => { const n = ed; keepNote(); ed = null; $('#nd').close(); if (cur.notes.includes(n)) drop(n); });
 function erase() { const n = ed; if (!n) return; n.note = $('#nt').value.trim(); ed = null; $('#nd').close(); drop(n); }
-function drop(...l) { cur.notes = cur.notes.filter(x => !l.includes(x)); saveNotes(); after(); toast(l[0].k === 'b' ? '已移除書籤' : l.some(n => n.note) ? '已取消畫記，便利貼也一併移除' : '已取消畫記', () => { if (!cur) return; cur.notes.push(...l); saveNotes(); after(); }); }
-function after() { if (!flow.hidden) repaint(); else badges(); bmState(); if ($('#toc').open) notesList(); }
+function drop(...l) { cur.notes = cur.notes.filter(x => !l.includes(x)); saveNotes(); after(); toast(l[0].k === 'b' ? '已移除書籤' : l[0].k === 'p' ? '已移除便利貼' : l.some(n => n.note) ? '已取消畫記，便利貼也一併移除' : '已取消畫記', () => { if (!cur) return; cur.notes.push(...l); saveNotes(); after(); }); }
+function after() { if (cur.pic) picState(); else if (!flow.hidden) repaint(); else badges(); bmState(); if ($('#toc').open) notesList(); }
 
 /* 書籤 */
 function here() { // 落在目前畫面上的書籤
-  const B = cur.notes.filter(n => n.k === 'b'); if (!pgs.hidden) return B.filter(n => n.p === page); if (!blocksEl.length) return [];
+  const B = cur.notes.filter(n => n.k === 'b'); if (cur.pic) return B.filter(n => notePage(n) === ppage); if (!pgs.hidden) return B.filter(n => n.p === page); if (!blocksEl.length) return [];
   const v = region(), a = posAt(v.top + 3), z = posAt(v.bot), h = blocksEl[a.b].getBoundingClientRect().height || 1, e = S.fs * S.lh * .7 / h;
   return B.filter(n => n.s === cur.s && (n.b > a.b || (n.b === a.b && n.f >= a.f - e)) && (n.b < z.b || (n.b === z.b && n.f < z.f)));
 }
 function bmState() { const o = here().length > 0, b = $('#bm'); b.setAttribute('aria-pressed', o); b.setAttribute('aria-label', o ? '移除這一頁的書籤' : '加入書籤'); }
 on('#bm', 'click', () => {
   const h = here(); if (h.length) return drop(...h);
+  if (cur.pic) { cur.notes.push({id: uid(), k: 'b', s: pageSec(ppage), b: 0, f: 0, q: '', p: ppage, at: Date.now()}); saveNotes(); after(); return toast('已加入書籤'); }
   const o = !pgs.hidden, a = o ? {...posOfPage(page), f: 0} : anchor(), s = o ? a.s : cur.s, t = o ? cur.secs[s].blocks[a.b]?.t || '' : blocksEl[a.b]?.textContent || '', i = Math.floor(a.f * t.length);
   cur.notes.push({id: uid(), k: 'b', s, b: a.b, f: a.f, q: one(t.slice(i, i + 60)), p: o ? page : cur.secs[s].blocks?.[a.b]?.p || null, at: Date.now()}); saveNotes(); after(); toast('已加入書籤');
 });
@@ -1186,6 +1210,7 @@ function badges() { const m = {}; for (const n of cur.notes) if (n.p) m[n.p] = (
 /* 跳轉，並可回到原處 */
 function setRet(p) { if (cur) { cur.ret = p; cur.retN = 0; } $('#ret').hidden = !p; }
 async function jump(t, hit, back = true) {
+  if (cur.pic) { const was = ppage; $('#toc').close(); const n = t.n && cur.notes.find(x => x.id === t.n); await picTo(t.pg || (n ? notePage(n) : tocPage(t))); rd.classList.remove('off'); setRet(back && was !== ppage ? {pg: was} : null); return; }
   const from = pgs.hidden && cur.m.pos ? {s: cur.m.pos.s, b: cur.m.pos.b, f: cur.m.pos.f} : null; $('#toc').close(); if (!pgs.hidden) { clearPages(); setMode(false); delete cur.m.pos?.o; }
   cur.hit = hit || null; rd.classList.remove('off'); setRet(back ? from : null); await show(t.s, t.b || 0, t.f || 0, t.id || null); if (!cur) return;
   const m = hit ? $('#txt mark.hit') : t.n ? $(`#txt mark[data-n="${t.n}"]`) : null; if (m) scrollToLine(m.getBoundingClientRect().top - S.fs * S.lh * .1);
@@ -1204,20 +1229,21 @@ const BMI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-
 function notesList() {
   const A = cur.notes, cnt = f => A.filter(f).length, F = [['all', '全部', A.length], ...S.tags.map((t, c) => [c, t, cnt(n => n.k === 'h' && n.c === c)]), ['note', '便利貼', cnt(n => n.note)], ['b', '書籤', cnt(n => n.k === 'b')]];
   $('#nf').hidden = !A.length; $('#nf').replaceChildren(...F.filter(f => f[2] || f[0] === 'all' || f[0] === nflt).map(([k, t, n]) => { const b = el('button', {className: typeof k === 'number' ? 'd' + k : '', onclick: () => { nflt = k; npage = 0; notesList(); }}); if (typeof k === 'number') b.append(el('i')); b.append(`${t} ${n}`); b.setAttribute('aria-pressed', !npage && nflt === k); return b; }));
-  const l = picked(), out = []; let sec = null; if (npage) out.push(el('h3', {textContent: `原書第 ${npage} 頁的筆記`}));
+  const l = picked(), out = []; let sec = null; if (npage) out.push(el('h3', {textContent: `第 ${npage} 頁的筆記`}));
   for (const n of l) {
     const t = cur.secs[n.s]?.t || ''; if (t !== sec && !npage) { out.push(el('h3', {textContent: t})); sec = t; }
     const b = el('button', {className: 'it', onclick: () => jump({s: n.s, b: n.b, f: n.k === 'b' ? n.f : 0, n: n.id})});
-    if (n.k === 'b') { b.classList.add('bk'); b.innerHTML = BMI; b.append(el('span', {textContent: n.q || '（圖片頁）'})); }
+    if (n.k === 'b') { b.classList.add('bk'); b.innerHTML = BMI; b.append(el('span', {textContent: n.q || `第 ${n.p} 頁`})); }
+    else if (n.k === 'p') { const e = el('em'); e.innerHTML = NOTE; e.append(el('div', {textContent: n.note})); b.append(e); }
     else { b.append(el('span', {}, el('mark', {className: 'k' + n.c, textContent: n.q.replace(/\n/g, ' ')}))); if (n.note) { const e = el('em'); e.innerHTML = NOTE; e.append(el('div', {textContent: n.note})); b.append(e); } }
-    if (n.p) b.append(el('small', {textContent: `原書第 ${n.p} 頁`})); const x = el('button', {className: 'rx', onclick: () => drop(n)}); x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.setAttribute('aria-label', n.k === 'b' ? '移除書籤' : '取消畫記'); out.push(el('div', {className: 'ir'}, b, x));
+    if (n.p && (n.q || n.k === 'p')) b.append(el('small', {textContent: cur.pic ? `第 ${n.p} 頁` : `原書第 ${n.p} 頁`})); const x = el('button', {className: 'rx', onclick: () => drop(n)}); x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.setAttribute('aria-label', n.k === 'b' ? '移除書籤' : n.k === 'p' ? '移除便利貼' : '取消畫記'); out.push(el('div', {className: 'ir'}, b, x));
   }
-  if (!l.length) out.push(el('p', {className: 'emp', textContent: A.length ? '這個分類還沒有筆記。' : '還沒有筆記。長按選取文字就能畫重點或貼便利貼，點上方的書籤圖示可以標記這一頁。'}));
+  if (!l.length) out.push(el('p', {className: 'emp', textContent: A.length ? '這個分類還沒有筆記。' : cur.pic ? '還沒有筆記。點上方的便利貼圖示可以寫下這一頁的筆記，點書籤圖示可以標記這一頁。' : '還沒有筆記。長按選取文字就能畫重點或貼便利貼，點上方的書籤圖示可以標記這一頁。'}));
   $('#nls').replaceChildren(...out); $('#nx').hidden = !l.length;
 }
 function notesText() {
   const L = [`# ${cur.m.title}`, cur.m.author || '', `匯出日期：${dayKey()}`, '']; let sec = null;
-  for (const n of picked()) { const t = cur.secs[n.s]?.t || ''; if (t !== sec) { L.push('', `## ${t}`, ''); sec = t; } const p = n.p ? `（原書第 ${n.p} 頁）` : ''; L.push(n.k === 'b' ? `- 書籤：${n.q}…${p}` : `- 【${S.tags[n.c]}】${one(n.q)}${p}`); if (n.note) L.push(`  - 便利貼：${n.note.replace(/\n/g, '\n    ')}`); }
+  for (const n of picked()) { const t = cur.secs[n.s]?.t || ''; if (t !== sec) { L.push('', `## ${t}`, ''); sec = t; } const p = n.p ? `（${cur.pic ? '' : '原書'}第 ${n.p} 頁）` : ''; if (n.k === 'p') { L.push(`- 第 ${n.p} 頁便利貼：${n.note.replace(/\n/g, '\n    ')}`); continue; } L.push(n.k === 'b' ? `- 書籤：${n.q ? n.q + '…' : ''}${p}` : `- 【${S.tags[n.c]}】${one(n.q)}${p}`); if (n.note) L.push(`  - 便利貼：${n.note.replace(/\n/g, '\n    ')}`); }
   return L.join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
 }
 on('#ncp', 'click', async () => { try { await navigator.clipboard.writeText(notesText()); toast('已複製筆記'); } catch { toast('無法複製，請改用下載'); } });
@@ -1228,7 +1254,7 @@ const fold = s => s.toLowerCase().replace(/[！-～]/g, c => String.fromCharCode
 let sN = 0, sT = 0;
 on('#sq', 'input', () => { clearTimeout(sT); sT = setTimeout(search, 300); }); on('#sq', 'keydown', e => { if (e.key === 'Enter') { search(); e.target.blur(); } });
 async function search() {
-  const my = ++sN, c = cur, q = fold($('#sq').value.trim()), box = $('#sr'), st = $('#ss'); clearTimeout(sT); box.replaceChildren(); st.textContent = ''; if (!q) return; let n = 0, shown = 0;
+  const my = ++sN, c = cur, q = fold($('#sq').value.trim()), box = $('#sr'), st = $('#ss'); clearTimeout(sT); box.replaceChildren(); st.textContent = ''; if (c.pic) { st.textContent = '這是圖片書，裡面沒有文字可以搜尋。'; return; } if (!q) return; let n = 0, shown = 0;
   for (let s = 0; s < c.secs.length; s++) {
     let T; try { T = await secTexts(s); } catch { continue; } if (my !== sN || c !== cur) return; let head = false;
     T.forEach((t, b) => { const F = fold(t); if (F.length !== t.length) return; for (let i = F.indexOf(q); i >= 0; i = F.indexOf(q, i + q.length)) { n++; if (shown >= 300) continue; shown++;
@@ -1279,11 +1305,106 @@ async function adopt(m) { // 新匯入的書：接回先前保留的筆記與進
     if (await dialog({title: '找到同名書的筆記', text: `先前有一本《${m.title}》留下 ${r.list.length} 則筆記，但檔案內容不完全相同。要接到這本書上嗎？位置會用原文重新比對。`, acts: [['不用', false], ['接上筆記', true, 'pri']]})) { await put('data', NK(m.id), r); await rm('data', k); } return; }
 }
 
+/* ---------- 圖片書 ----------
+   每頁都是一張圖的書（掃描 PDF、固定版面 EPUB／MOBI）：一次一頁，裁白邊、縮放、左右翻頁。 */
+const pic = $('#pic'), pw = $('#pw'); let ppage = 1, pz1 = 1, pgen = 0, pcache = new Map(), pT = 0;
+function thinPdf(secs, n) { // 扣掉每頁重複的字之後，平均每頁幾乎沒有內文
+  const f = new Map(), B = secs.flatMap(s => s.blocks).filter(b => b.k !== 'g'), k = t => t.replace(/[\d\s]+/g, ''); for (const b of B) f.set(k(b.t), (f.get(k(b.t)) || 0) + 1);
+  return n > 1 && B.reduce((a, b) => a + (f.get(k(b.t)) > Math.max(6, n * .4) ? 0 : b.t.length), 0) < n * 40;
+}
+async function scanWeb(bk, say = () => {}) { // 逐節檢查；確定有足夠文字就提早結束
+  const pages = []; let chars = 0, imgs = 0; const n = bk.secs.length;
+  for (let i = 0; i < n; i++) {
+    let f; try { f = await epubSec(bk, i); } catch { continue; } const t = f.textContent.replace(/\s+/g, '').length, im = [...f.querySelectorAll('img[data-src]')].map(x => x.dataset.src); chars += t; imgs += im.length;
+    if (chars > Math.max(3000, n * 60) && chars > imgs * 60) return null;
+    if (im.length && t < 60 * im.length) for (const src of im) pages.push({s: i, src}); else if (t) pages.push({s: i}); if (i % 8 === 7) { say(i / n); await new Promise(r => setTimeout(r)); }
+  }
+  return imgs >= 3 && imgs >= pages.length * .5 && chars < pages.length * 60 ? {pages} : null;
+}
+const pageSec = p => cur.pages ? cur.pages[p - 1].s : Math.max(0, cur.secs.findLastIndex(s => s.blocks.length && s.blocks[0].p <= p));
+const tocPage = t => cur.pages ? Math.max(1, cur.pages.findIndex(x => x.s >= t.s) + 1 || cur.N) : t.p || cur.secs[t.s]?.blocks[t.b || 0]?.p || 1;
+const notePage = n => n.p || tocPage(n);
+async function startPic(p) {
+  const c = cur; c.pic = true; c.N = c.pages ? c.pages.length : c.info.length; flow.hidden = pgs.hidden = true; pic.hidden = $('#ptools').hidden = $('#pnt').hidden = false; $('#setb').hidden = true; $('#mode').hidden = !c.pages; $('#mode').textContent = '文字模式';
+  if (!c.pages) await pdfDoc(); if (c.m.rtl === undefined) c.m.rtl = !!c.rtl; pz1 = 1; pcache.clear(); picBtns();
+  if (!c.m.box) c.m.box = await typical(); if (c !== cur) return;
+  await picTo(clamp(p.pg || p.o || (c.pages ? c.pages.findIndex(x => x.s >= p.s) + 1 || 1 : c.secs[p.s]?.blocks[p.b]?.p || 1), 1, c.N));
+}
+function endPic() { pgen++; for (const v of pcache.values()) v.then(free, () => {}); pcache.clear(); pw.replaceChildren(); pic.hidden = true; }
+const free = n => { if (n?.url) URL.revokeObjectURL(n.url); if (n?.el?.tagName === 'CANVAS') n.el.width = n.el.height = 0; };
+async function makePage(p, width) { // 取得一頁的圖，附上原始比例與內容範圍
+  const c = cur;
+  if (!c.pages) { const el = await draw(await (await pdfDoc()).getPage(p), width); return {el, w: c.info[p - 1][0], h: c.info[p - 1][1], box: bbox(el)}; }
+  const g = c.pages[p - 1], b = g.src ? await imgBlob(c, g.src) : null;
+  if (b) { const url = URL.createObjectURL(b), i = new Image(); i.alt = `第 ${p} 頁`; i.draggable = false; i.src = url; try { await i.decode(); } catch { await new Promise(r => { i.complete ? r() : (i.onload = i.onerror = r); }); } if (i.naturalWidth) return {el: i, url, w: i.naturalWidth, h: i.naturalHeight, box: bbox(i)}; URL.revokeObjectURL(url); }
+  const t = el('div', {className: 'tp'}); if (g.src) t.textContent = '這一頁的圖片無法顯示。'; else t.append(await epubSec(c, g.s)); return {el: t, text: true};
+}
+function bbox(src) { // 找出有內容的範圍；邊緣顏色不一致（滿版圖）就不裁
+  try {
+    const W = 160, H = Math.max(40, Math.round(W * (src.naturalHeight || src.height) / (src.naturalWidth || src.width))), c = el('canvas', {width: W, height: H}), g = c.getContext('2d', {willReadFrequently: true}); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(src, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H).data, L = (x, y) => { const i = (y * W + x) * 4; return d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; }, rim = []; for (let x = 2; x < W - 2; x += 3) rim.push(L(x, 2), L(x, H - 3)); for (let y = 2; y < H - 2; y += 3) rim.push(L(2, y), L(W - 3, y));
+    rim.sort((a, b) => a - b); const bg = rim[rim.length >> 1]; if (rim.filter(v => Math.abs(v - bg) < 26).length < rim.length * .8) return [0, 0, 1, 1];
+    const col = new Uint16Array(W), row = new Uint16Array(H); for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) if (Math.abs(L(x, y) - bg) > 34) { col[x]++; row[y]++; }
+    const A = (a, t) => a.findIndex(v => v >= t), Z = (a, t) => a.findLastIndex(v => v >= t), x0 = A(col, 2), x1 = Z(col, 2), y0 = A(row, 2), y1 = Z(row, 2); if (x0 < 0 || y0 < 0 || x1 - x0 < W * .1 || y1 - y0 < H * .05) return null;
+    return [x0 / W, y0 / H, (x1 + 1) / W, (y1 + 1) / H];
+  } catch { return [0, 0, 1, 1]; }
+}
+async function typical() { // 抽樣估計單數頁、雙數頁的版心，讓每頁放大的比例一致
+  const N = cur.N, out = [null, null];
+  for (const o of [0, 1]) { const B = []; for (let k = 0; k < 6; k++) { let p = Math.round(N * (.15 + .7 * k / 5)); if (p % 2 !== o) p++; if (p < 1 || p > N || (k && N < 14)) continue; try { const n = await makePage(p, 220); if (n.box && !n.text) B.push(n.box); free(n); } catch {} }
+    if (B.length) { const q = (i, f) => B.map(b => b[i]).sort((a, b) => a - b)[Math.round((B.length - 1) * f)]; out[o] = [q(0, .25), q(1, .25), q(2, .75), q(3, .75)]; } }
+  return out;
+}
+function boxOf(n) { if (!S.pcrop || !n.box) return S.pcrop && !n.text && cur.m.box?.[ppage % 2] ? cur.m.box[ppage % 2] : [0, 0, 1, 1]; const t = cur.m.box?.[ppage % 2] || n.box, m = .012; return [Math.max(0, Math.min(t[0], n.box[0]) - m), Math.max(0, Math.min(t[1], n.box[1]) - m), Math.min(1, Math.max(t[2], n.box[2]) + m), Math.min(1, Math.max(t[3], n.box[3]) + m)]; }
+const pageOf = p => { if (!pcache.has(p)) { const v = makePage(p, Math.min(2200, Math.max(innerWidth, innerHeight * .7) * Math.min(3, devicePixelRatio || 1) * 1.15)); v.catch(() => pcache.delete(p)); pcache.set(p, v); } return pcache.get(p); };
+let pcur = null;
+async function picTo(p, at = null) {
+  const c = cur, my = ++pgen; p = clamp(p, 1, c.N); let n; try { n = await pageOf(p); } catch (x) { if (my === pgen && x.message !== 'cancel') toast('這一頁無法顯示'); return; } if (my !== pgen || c !== cur) return;
+  const keep = pic.scrollLeft / (pic.scrollWidth || 1), ky = pic.scrollTop; ppage = p; pcur = n; pw.replaceChildren(n.el); picLayout(true);
+  pic.scrollLeft = at === null && pz1 === 1 ? 0 : keep * pic.scrollWidth; pic.scrollTop = at === 'end' ? pic.scrollHeight : at === 'same' ? ky : 0; picState();
+  for (const [k, v] of pcache) if (Math.abs(k - p) > 1) { pcache.delete(k); v.then(free, () => {}); } if (p < c.N) pageOf(p + 1).catch(() => {}); if (p > 1) pageOf(p - 1).catch(() => {});
+}
+function picLayout(fresh) {
+  const n = pcur; if (!n) return; const W = pic.clientWidth, H = pic.clientHeight, fx = (pic.scrollLeft + W / 2) / (pic.scrollWidth || 1), fy = pic.scrollTop / (pic.scrollHeight || 1); let w, h;
+  if (n.text) { w = W; pw.style.width = W + 'px'; pw.style.height = 'auto'; h = n.el.offsetHeight; }
+  else { const b = boxOf(n), bw = (b[2] - b[0]) * n.w, bh = (b[3] - b[1]) * n.h, sw = W / bw, fit = Math.min(sw, H / bh), z = (W > H || fit < sw * .85 ? sw : fit) * pz1; w = bw * z; h = bh * z; pw.style.width = w + 'px'; pw.style.height = h + 'px'; Object.assign(n.el.style, {width: n.w * z + 'px', height: n.h * z + 'px', left: -b[0] * n.w * z + 'px', top: -b[1] * n.h * z + 'px'}); sharpen(n, n.w * z); }
+  pw.style.marginLeft = Math.max(0, (W - w) / 2) + 'px'; pw.style.marginTop = Math.max(0, (H - h) / 2) + 'px'; $('#pzv').textContent = Math.round(pz1 * 100) + '%';
+  if (!fresh) { pic.scrollLeft = fx * pic.scrollWidth - W / 2; pic.scrollTop = fy * pic.scrollHeight; }
+}
+function sharpen(n, w) { // 放大後用較高解析度重畫 PDF
+  clearTimeout(pT); if (cur.pages || n.el.tagName !== 'CANVAS') return; const want = w * Math.min(3, devicePixelRatio || 1), p = ppage, my = pgen; if (want < n.el.width * 1.25 || n.max) return;
+  pT = setTimeout(async () => { try { const e = await draw(await (await pdfDoc()).getPage(p), want); if (my !== pgen || pcur !== n) { e.width = e.height = 0; return; } if (e.width <= n.el.width * 1.05) { n.max = true; e.width = e.height = 0; return; } const o = n.el; e.style.cssText = o.style.cssText; n.el = e; o.replaceWith(e); o.width = o.height = 0; } catch {} }, 250);
+}
+function picZoom(z, x = pic.clientWidth / 2, y = pic.clientHeight / 2) { const r = pic.getBoundingClientRect(), q = pw.getBoundingClientRect(), fx = (x + r.left - q.left) / q.width, fy = (y + r.top - q.top) / q.height; pz1 = clamp(z, 1, 5); pw.style.transform = ''; picLayout(true); pic.scrollLeft = fx * pw.offsetWidth - x; pic.scrollTop = fy * pw.offsetHeight - y; }
+function picTurn(d) { // 這一頁還沒看完就先捲動，看完才換頁；倍率與左右位置不變
+  const H = pic.clientHeight, over = pic.scrollHeight - H, y = pic.scrollTop;
+  if (over > H * .35) { if (d > 0 && y < over - 6) { pic.scrollTop = Math.min(over, y + H * .88); return; } if (d < 0 && y > 6) { pic.scrollTop = Math.max(0, y - H * .88); return; } }
+  if (d > 0 && ppage === cur.N) return toast('已經是最後一頁'); if (d < 0 && ppage === 1) return toast('已經是第一頁'); picTo(ppage + d, over > H * .35 ? (d < 0 ? 'end' : 'top') : 'same');
+}
+function picState() {
+  if (!cur?.pic) return; const s = pageSec(ppage), m = cur.m; m.pos = {s, b: 0, f: 0, pg: ppage, ...(cur.pages ? {} : {o: ppage})}; m.pct = cur.N > 1 ? (ppage - 1) / (cur.N - 1) : 1; m.at = (cur.toc.findLast(t => tocPage(t) <= ppage) || cur.secs[s] || {}).t || ''; m.page = ppage;
+  const [a, b] = $('#where').children; a.textContent = m.at; b.textContent = `第 ${ppage} 頁，共 ${cur.N} 頁`; if (!drag) $('#seek').value = m.pct * 1000;
+  const n = cur.notes.find(n => n.k === 'p' && n.p === ppage); $('#pnb').hidden = !n; $('#pnb').style.top = (rd.classList.contains('off') ? 12 : 66) + 'px'; $('#pnt').style.color = n ? 'var(--seal)' : ''; bmState(); later();
+}
+function picBtns() { $('#pcr').setAttribute('aria-pressed', S.pcrop); $('#prt').setAttribute('aria-pressed', !!cur.m.rtl); }
+on('#pzi', 'click', () => picZoom(pz1 + .25)); on('#pzo', 'click', () => picZoom(pz1 - .25));
+on('#pcr', 'click', () => { S.pcrop = !S.pcrop; keepSet(); picBtns(); picLayout(); });
+on('#prt', 'click', () => { cur.m.rtl = !cur.m.rtl; picBtns(); later(); toast(cur.m.rtl ? '點左側到下一頁' : '點右側到下一頁'); });
+function pageNote() { const t = cur.notes.find(n => n.k === 'p' && n.p === ppage); ed = t || {id: uid(), k: 'p', s: pageSec(ppage), b: 0, q: '', p: ppage, at: Date.now()}; $('#ndh').textContent = `第 ${ppage} 頁的便利貼`; $('#nq').hidden = $('#nsw').hidden = true; $('#npd').hidden = !t; $('#nt').value = ed.note || ''; $('#nm').textContent = cur.m.at || ''; $('#nd').showModal(); $('#nt').focus(); }
+on('#pnt', 'click', pageNote); on('#pnb', 'click', pageNote);
+let pp = null, sw0 = null, pAt = 0;
+on(pic, 'touchstart', e => { const t = e.touches, r = pic.getBoundingClientRect(); if (t.length === 2 && !pcur?.text) { const x = (t[0].clientX + t[1].clientX) / 2 - r.left, y = (t[0].clientY + t[1].clientY) / 2 - r.top, q = pw.getBoundingClientRect(); pp = {d: dist(t), k: 1, x, y}; sw0 = null; pw.style.transformOrigin = `${x + r.left - q.left}px ${y + r.top - q.top}px`; } else if (t.length === 1) sw0 = {x: t[0].clientX, y: t[0].clientY, l: pic.scrollLeft <= 1, r: pic.scrollLeft >= pic.scrollWidth - pic.clientWidth - 1}; }, {passive: true});
+on(pic, 'touchmove', e => { if (pp && e.touches.length === 2) { e.preventDefault(); pp.k = clamp(dist(e.touches) / pp.d, 1 / pz1, 5 / pz1); pw.style.transform = `scale(${pp.k})`; } }, {passive: false});
+const picEnd = e => { if (pp && e.touches.length < 2) { const {k, x, y} = pp; pp = null; pAt = Date.now(); picZoom(pz1 * k, x, y); return; } const t = e.changedTouches?.[0]; if (sw0 && t && e.type === 'touchend') { const dx = t.clientX - sw0.x, dy = t.clientY - sw0.y; if (Math.abs(dx) > 55 && Math.abs(dy) < Math.abs(dx) * .6 && (dx < 0 ? sw0.r : sw0.l)) { pAt = Date.now(); const d = (dx < 0 ? 1 : -1) * (cur.m.rtl ? -1 : 1); if (ppage + d >= 1 && ppage + d <= cur.N) picTo(ppage + d, 'same'); } } sw0 = null; };
+on(pic, 'touchend', picEnd); on(pic, 'touchcancel', picEnd);
+on(pic, 'click', e => { if (Date.now() - pAt < 400) return; const x = e.clientX / innerWidth, f = cur.m.rtl ? -1 : 1; if (S.tap && x < .27) { rd.classList.add('off'); picTurn(-f); } else if (S.tap && x > .73) { rd.classList.add('off'); picTurn(f); } else rd.classList.toggle('off'); picState(); });
+
 /* ---------- 原頁模式 ---------- */
 let zoom = 1, page = 1, live = new Set(), gen = 0;
 function posOfPage(p) { let s = 0, b = 0; cur.secs.forEach((x, i) => x.blocks.forEach((y, j) => { if (y.p <= p && y.k !== 'n' && cur.secs[s].blocks[b]?.p !== p) { s = i; b = j; } })); return {s, b}; }
-function setMode(o) { unmask(); hidePal(); pgs.hidden = !o; flow.hidden = o; $('#tools').hidden = !o; $('#setb').hidden = o; $('#mode').textContent = o ? '看文字' : '看原頁'; }
+function setMode(o) { unmask(); hidePal(); pgs.hidden = !o; flow.hidden = o; $('#tools').hidden = !o; $('#setb').hidden = o; $('#mode').textContent = o ? '看文字' : '看原頁'; $('#pic').hidden = $('#ptools').hidden = $('#pnt').hidden = $('#pnb').hidden = true; if (cur?.m.pic && isWeb(cur.m.type)) { $('#mode').hidden = false; $('#mode').textContent = '圖片模式'; } }
 on('#mode', 'click', () => {
+  if (cur.m.pic && isWeb(cur.m.type)) { const id = cur.m.id, to = !cur.pic; cur.m.noPic = !to; delete cur.m.pos?.o; return leave().then(() => openBook(id)); }
   if (pgs.hidden) return original(cur.secs[cur.s].blocks[anchor().b]?.p || 1);
   const {s, b} = posOfPage(page); clearPages(); setMode(false); delete cur.m.pos?.o; show(s, b, 0);
 });
@@ -1315,7 +1436,7 @@ on(pgs, 'touchmove', e => { if (pz && e.touches.length === 2) { e.preventDefault
 const pzEnd = e => { if (pz && e.touches.length < 2) { const {k, x, y} = pz; pz = null; tapAt = Date.now(); setZoom(zoom * k, x, y); } };
 let tapAt = 0; on(pgs, 'touchend', pzEnd); on(pgs, 'touchcancel', pzEnd);
 on(pgs, 'click', e => { if (e.target.closest('.nb')) return sheet('np', +e.target.closest('.pg').dataset.p); if (Date.now() - tapAt > 400) rd.classList.toggle('off'); });
-let wasW = innerWidth, rz = 0; window.addEventListener('resize', () => { if (innerWidth === wasW || !cur) return; wasW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (!cur) return; if (!pgs.hidden) { const p = page; layout(); toPage(p); } else if (cur.m.pos) toBlock(cur.m.pos.b, cur.m.pos.f); }, 120); });
+let wasW = innerWidth, rz = 0; window.addEventListener('resize', () => { if (innerWidth === wasW || !cur) return; wasW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (!cur) return; if (cur.pic) return picLayout(); if (!pgs.hidden) { const p = page; layout(); toPage(p); } else if (cur.m.pos) toBlock(cur.m.pos.b, cur.m.pos.f); }, 120); });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 applySet(); getDls(); (async () => { db = await openDB(); $('#nostore').hidden = !!db; try { stats = (await get('data', '\u0000stats')) || {}; } catch {} await shelf(); })();
